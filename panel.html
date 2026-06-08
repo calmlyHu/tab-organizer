@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tab Organizer</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+
+  <!-- 标签页管理区 -->
+  <header>
+    <div class="header-top">
+      <h1>标签页</h1>
+      <span class="board-stats" id="board-stats"></span>
+      <button class="btn-header-icon" id="btn-refresh" title="刷新标签页列表">⟳</button>
+      <!-- <button class="btn-header-icon" id="btn-mode-switch" title="切换显示模式" style="display:none"></button> -->
+    </div>
+    <!-- 窗口切换栏 -->
+    <div class="window-tabs" id="window-tabs"></div>
+    <div class="header-actions">
+      <input class="search-input" id="search-input" placeholder="搜索标签页..." autocomplete="off" />
+      <button class="btn-close-dupes" id="btn-close-dupes" title="关闭所有重复标签页" disabled>
+        关闭重复
+      </button>
+    </div>
+    <div class="sort-bar">
+      <span class="sort-label">排序</span>
+      <button class="sort-btn active" data-sort="default">默认</button>
+      <button class="sort-btn" data-sort="visits">访问多</button>
+      <button class="sort-btn" data-sort="idle">最久未访问</button>
+    </div>
+  </header>
+
+  <main id="masonry"></main>
+
+  <!-- 会话保存区 -->
+  <section class="session-section">
+    <div class="session-section-header">
+      <h2>会话</h2>
+      <div class="session-io-actions">
+        <button class="btn-io" id="btn-export" title="导出所有会话和自定义分类">导出</button>
+        <label class="btn-io" id="btn-import-label" title="从文件导入">
+          导入
+          <input type="file" id="import-file-input" accept=".json" style="display:none" />
+        </label>
+      </div>
+    </div>
+    <div class="session-save-row">
+      <input class="session-name-input" id="session-name-input" placeholder="会话名称（可留空）" autocomplete="off" />
+      <button class="btn-save-session" id="btn-save-session">保存</button>
+    </div>
+    <div id="import-msg" class="import-msg"></div>
+    <div class="session-list" id="session-list"></div>
+  </section>
+
+  <!-- 分类管理区 -->
+  <section class="category-section">
+    <div class="category-section-header">
+      <h2>分类管理</h2>
+      <button class="btn-io" id="btn-add-category">+ 新建</button>
+    </div>
+    <div class="category-list" id="category-list"></div>
+
+    <!-- 新建/编辑表单（默认隐藏） -->
+    <div class="category-form" id="category-form" style="display:none">
+      <div class="category-form-row">
+        <input class="category-form-icon" id="cat-icon" maxlength="2" placeholder="📁" />
+        <input class="category-form-name" id="cat-name" placeholder="分类名称" autocomplete="off" />
+      </div>
+      <textarea class="category-form-patterns" id="cat-patterns"
+        placeholder="每行一条 URL 规则（支持正则，例如：github\.com）"></textarea>
+      <div class="category-form-actions">
+        <button class="btn-cat-save" id="btn-cat-save">保存</button>
+        <button class="btn-cat-cancel" id="btn-cat-cancel">取消</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="classifier.js"></script>
+  <script src="session-store.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

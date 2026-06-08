@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Organizer",
+  "description": "Organize Chrome tabs by window, category, session, and duplicates.",
+  "version": "1.0.0",
+  "permissions": ["tabs", "storage", "sidePanel", "windows"],
+  "host_permissions": ["<all_urls>"],
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+    "action": {
+    "default_title": "Tab Organizer"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
