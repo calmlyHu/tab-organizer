@@ -26,7 +26,7 @@ function createMemoryArea(initial = {}) {
 }
 
 function loadSessionStore(area = createMemoryArea()) {
-  const source = fs.readFileSync(path.join(__dirname, "..", "session-store.js"), "utf8");
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "shared", "session-store.js"), "utf8");
   const createdTabs = [];
   const createdWindows = [];
   const context = {

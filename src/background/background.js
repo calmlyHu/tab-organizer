@@ -36,13 +36,13 @@ async function openPopup(openerWindowId) {
   try {
     const openerWin = await chrome.windows.get(openerWindowId);
     if (openerWin.state === "fullscreen") {
-      chrome.tabs.create({ url: `panel.html?windowId=${openerWindowId}`, windowId: openerWindowId });
+      chrome.tabs.create({ url: `src/panel/panel.html?windowId=${openerWindowId}`, windowId: openerWindowId });
       return;
     }
   } catch {}
 
   const popup = await chrome.windows.create({
-    url: `panel.html?windowId=${openerWindowId}`,
+    url: `src/panel/panel.html?windowId=${openerWindowId}`,
     type: "popup",
     state: "normal",
     width: 380,

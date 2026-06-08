@@ -1,6 +1,6 @@
 # Tab Organizer
 
-Chrome Manifest V1 extension for organizing browser tabs from a side panel or popup window.
+Chrome Manifest V3 extension for organizing browser tabs from a side panel or popup window.
 
 ## Features
 
@@ -18,13 +18,13 @@ Chrome Manifest V1 extension for organizing browser tabs from a side panel or po
 
 ## Files
 
-- `manifest.json`: Chrome MV1 extension manifest.
-- `background.js`: extension action behavior, side panel/popup mode switching, and visit statistics recording.
-- `classifier.js`: builtin/custom category rules, URL normalization, grouping, and duplicate marking.
-- `session-store.js`: `chrome.storage.local` helpers for sessions, overrides, categories, disabled builtins, import/export, and stats.
-- `panel.html`: side panel/popup markup.
-- `panel.css`: panel layout and visual styling.
-- `panel.js`: panel initialization, rendering, tab actions, session UI, import/export UI, and category management.
+- `manifest.json`: Chrome MV3 extension manifest.
+- `src/background/background.js`: extension action behavior, side panel/popup mode switching, tab event forwarding, and visit statistics recording.
+- `src/panel/panel.html`: side panel/popup markup.
+- `src/panel/panel.css`: panel layout and visual styling.
+- `src/panel/panel.js`: panel initialization, rendering, tab actions, session UI, import/export UI, and category management.
+- `src/shared/classifier.js`: builtin/custom category rules, URL normalization, grouping, and duplicate marking.
+- `src/shared/session-store.js`: `chrome.storage.local` helpers for sessions, overrides, categories, disabled builtins, import/export, and stats.
 - `test/`: Node test suite for the browser scripts and static extension contract.
 
 ## Manual Test
@@ -57,8 +57,8 @@ npm test
 Run syntax checks for the extension scripts:
 
 ```sh
-node --check background.js
-node --check classifier.js
-node --check panel.js
-node --check session-store.js
+node --check src/background/background.js
+node --check src/panel/panel.js
+node --check src/shared/classifier.js
+node --check src/shared/session-store.js
 ```

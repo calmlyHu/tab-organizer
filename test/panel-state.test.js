@@ -4,7 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 function readPanelSource() {
-  return fs.readFileSync(path.join(__dirname, "..", "panel.js"), "utf8");
+  return fs.readFileSync(path.join(__dirname, "..", "src", "panel", "panel.js"), "utf8");
 }
 
 test("panel preserves loaded state when switching between popup and side panel modes", () => {

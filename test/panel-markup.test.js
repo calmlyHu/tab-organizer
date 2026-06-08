@@ -4,9 +4,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 test("panel markup and styles expose the expected current UI hooks", () => {
-  const panelHtml = fs.readFileSync(path.join(__dirname, "..", "panel.html"), "utf8");
-  const panelJs = fs.readFileSync(path.join(__dirname, "..", "panel.js"), "utf8");
-  const panelCss = fs.readFileSync(path.join(__dirname, "..", "panel.css"), "utf8");
+  const panelHtml = fs.readFileSync(path.join(__dirname, "..", "src", "panel", "panel.html"), "utf8");
+  const panelJs = fs.readFileSync(path.join(__dirname, "..", "src", "panel", "panel.js"), "utf8");
+  const panelCss = fs.readFileSync(path.join(__dirname, "..", "src", "panel", "panel.css"), "utf8");
 
   assert.match(panelHtml, /id="btn-refresh"/);
   assert.match(panelHtml, /id="btn-mode-switch"/);

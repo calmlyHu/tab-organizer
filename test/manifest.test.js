@@ -9,8 +9,8 @@ test("manifest defines a Chrome MV3 side panel extension shell", () => {
 
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.name, "Tab Organizer");
-  assert.equal(manifest.background.service_worker, "background.js");
-  assert.equal(manifest.side_panel.default_path, "panel.html");
+  assert.equal(manifest.background.service_worker, "src/background/background.js");
+  assert.equal(manifest.side_panel.default_path, "src/panel/panel.html");
   assert.ok(manifest.permissions.includes("tabs"));
   assert.ok(manifest.permissions.includes("storage"));
   assert.ok(manifest.permissions.includes("sidePanel"));

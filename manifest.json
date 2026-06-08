@@ -6,12 +6,12 @@
   "permissions": ["tabs", "storage", "sidePanel", "windows"],
   "host_permissions": ["<all_urls>"],
   "side_panel": {
-    "default_path": "panel.html"
+    "default_path": "src/panel/panel.html"
   },
     "action": {
     "default_title": "Tab Organizer"
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/background/background.js"
   }
 }

@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 function loadClassifier() {
-  const source = fs.readFileSync(path.join(__dirname, "..", "classifier.js"), "utf8");
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "shared", "classifier.js"), "utf8");
   const context = { URL };
   vm.runInNewContext(
     `${source}
