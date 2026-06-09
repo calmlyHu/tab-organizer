@@ -1,6 +1,6 @@
 # Tab Organizer
 
-Chrome Manifest V3 extension for organizing browser tabs from a side panel or popup window.
+Chrome Manifest V1 extension for organizing browser tabs from a side panel or popup window.
 
 ## Features
 
@@ -18,7 +18,7 @@ Chrome Manifest V3 extension for organizing browser tabs from a side panel or po
 
 ## Files
 
-- `manifest.json`: Chrome MV3 extension manifest.
+- `manifest.json`: Chrome MV1 extension manifest.
 - `src/background/background.js`: extension action behavior, side panel/popup mode switching, tab event forwarding, and visit statistics recording.
 - `src/panel/panel.html`: side panel/popup markup.
 - `src/panel/panel.css`: panel layout and visual styling.
